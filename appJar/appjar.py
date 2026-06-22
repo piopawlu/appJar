@@ -3338,228 +3338,183 @@ class gui(object):
     def _buildConfigFuncs(self):
         # loop through all the available widgets
         # and make all the below functons for each one
+
         for v in WIDGET_NAMES.funcs():
             k = WIDGET_NAMES.get(v)
             exec( "def set" + v +
                 "Bg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'background', val)")
-            exec("gui.set" + v + "Bg=set" + v + "Bg")
+                str(k) + ", name, 'background', val)\ngui.set" + v + "Bg=set" + v + "Bg")
             exec( "def set" + v +
                 "Fg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'foreground', val)")
-            exec("gui.set" + v + "Fg=set" + v + "Fg")
+                str(k) + ", name, 'foreground', val)\ngui.set" + v + "Fg=set" + v + "Fg")
 
             exec( "def set" + v +
                 "DisabledFg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'disabledforeground', val)")
-            exec("gui.set" + v + "DisabledFg=set" + v + "DisabledFg")
+                str(k) + ", name, 'disabledforeground', val)" + "\n" + "gui.set" + v + "DisabledFg=set" + v + "DisabledFg")
             exec( "def set" + v +
                 "DisabledBg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'disabledbackground', val)")
-            exec("gui.set" + v + "DisabledBg=set" + v + "DisabledBg")
+                str(k) + ", name, 'disabledbackground', val)" + "\n" + "gui.set" + v + "DisabledBg=set" + v + "DisabledBg")
 
             exec( "def set" + v +
                 "ActiveFg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'activeforeground', val)")
-            exec("gui.set" + v + "ActiveFg=set" + v + "ActiveFg")
+                str(k) + ", name, 'activeforeground', val)" + "\n" + "gui.set" + v + "ActiveFg=set" + v + "ActiveFg")
             exec( "def set" + v +
                 "ActiveBg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'activebackground', val)")
-            exec("gui.set" + v + "ActiveBg=set" + v + "ActiveBg")
+                str(k) + ", name, 'activebackground', val)" + "\n" + "gui.set" + v + "ActiveBg=set" + v + "ActiveBg")
 
             exec( "def set" + v +
                 "InactiveFg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'inactiveforeground', val)")
-            exec("gui.set" + v + "InactiveFg=set" + v + "InactiveFg")
+                str(k) + ", name, 'inactiveforeground', val)" + "\n" + "gui.set" + v + "InactiveFg=set" + v + "InactiveFg")
             exec( "def set" + v +
                 "InactiveBg(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'inactivebackground', val)")
-            exec("gui.set" + v + "InactiveBg=set" + v + "InactiveBg")
+                str(k) + ", name, 'inactivebackground', val)" + "\n" + "gui.set" + v + "InactiveBg=set" + v + "InactiveBg")
 
             exec( "def set" + v +
                 "Width(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'width', val)")
-            exec("gui.set" + v + "Width=set" + v + "Width")
+                str(k) + ", name, 'width', val)" + "\n" + "gui.set" + v + "Width=set" + v + "Width")
             exec( "def set" + v +
                 "Height(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'height', val)")
-            exec("gui.set" + v + "Height=set" + v + "Height")
+                str(k) + ", name, 'height', val)" + "\n" + "gui.set" + v + "Height=set" + v + "Height")
             exec( "def set" + v +
                 "State(self, name, val): self.configureWidgets(" +
-                str(k) + ", name, 'state', val)")
-            exec("gui.set" + v + "State=set" + v + "State")
+                str(k) + ", name, 'state', val)" + "\n" + "gui.set" + v + "State=set" + v + "State")
             exec( "def set" + v +
                 "Padding(self, name, x, y=None): self.configureWidgets(" +
-                str(k) + ", name, 'padding', [x, y])")
-            exec("gui.set" + v + "Padding=set" + v + "Padding")
+                str(k) + ", name, 'padding', [x, y])" + "\n" + "gui.set" + v + "Padding=set" + v + "Padding")
 
             exec( "def set" + v +
                 "IPadding(self, name, x, y=None): self.configureWidgets(" +
-                str(k) + ", name, 'ipadding', [x, y])")
-            exec("gui.set" + v + "IPadding=set" + v + "IPadding")
+                str(k) + ", name, 'ipadding', [x, y])" + "\n" + "gui.set" + v + "IPadding=set" + v + "IPadding")
 
             exec( "def set" + v +
                 "InPadding(self, name, x, y=None): self.configureWidgets(" +
-                str(k) + ", name, 'ipadding', [x, y])")
-            exec("gui.set" + v + "InPadding=set" + v + "InPadding")
+                str(k) + ", name, 'ipadding', [x, y])" + "\n" + "gui.set" + v + "InPadding=set" + v + "InPadding")
 
             # drag and drop stuff
             exec( "def set" + v +
                 "DropTarget(self, name, function=None, replace=True): self.configureWidgets(" +
-                str(k) + ", name, 'externalDrop', [function, replace])")
-            exec("gui.set" + v + "DropTarget=set" + v + "DropTarget")
+                str(k) + ", name, 'externalDrop', [function, replace])" + "\n" + "gui.set" + v + "DropTarget=set" + v + "DropTarget")
 
             exec( "def set" + v +
                 "DragSource(self, name, function=None): self.configureWidgets(" +
-                str(k) + ", name, 'externalDrag', function)")
-            exec("gui.set" + v + "DragSource=set" + v + "DragSource")
+                str(k) + ", name, 'externalDrag', function)" + "\n" + "gui.set" + v + "DragSource=set" + v + "DragSource")
 
             exec( "def register" + v +
                 "Draggable(self, name, function=None): self.configureWidgets(" +
-                str(k) + ", name, 'internalDrag', function)")
-            exec("gui.register" + v + "Draggable=register" + v + "Draggable")
+                str(k) + ", name, 'internalDrag', function)" + "\n" + "gui.register" + v + "Draggable=register" + v + "Draggable")
 
             exec( "def register" + v +
                 "Droppable(self, name, function=None): self.configureWidgets(" +
-                str(k) + ", name, 'internalDrop', function)")
-            exec("gui.register" + v + "Droppable=register" + v + "Droppable")
+                str(k) + ", name, 'internalDrop', function)" + "\n" + "gui.register" + v + "Droppable=register" + v + "Droppable")
 
             exec( "def set" + v +
                 "Style(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'style', val)")
-            exec("gui.set" + v + "Style=set" + v + "Style")
+                str(k) + ", name, 'style', val)" + "\n" + "gui.set" + v + "Style=set" + v + "Style")
 
             # might not all be necessary, could make exclusion list
             exec( "def set" + v +
                 "Relief(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'relief', val)")
-            exec("gui.set" + v + "Relief=set" + v + "Relief")
+                str(k) + ", name, 'relief', val)" + "\n" + "gui.set" + v + "Relief=set" + v + "Relief")
             exec( "def set" + v +
                 "Align(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'align', val)")
-            exec("gui.set" + v + "Align=set" + v + "Align")
+                str(k) + ", name, 'align', val)" + "\n" + "gui.set" + v + "Align=set" + v + "Align")
             exec( "def set" + v +
                 "Anchor(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'anchor', val)")
-            exec("gui.set" + v + "Anchor=set" + v + "Anchor")
+                str(k) + ", name, 'anchor', val)" + "\n" + "gui.set" + v + "Anchor=set" + v + "Anchor")
 
             exec( "def set" + v +
                 "Tooltip(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'tooltip', val)")
-            exec("gui.set" + v + "Tooltip=set" + v + "Tooltip")
+                str(k) + ", name, 'tooltip', val)" + "\n" + "gui.set" + v + "Tooltip=set" + v + "Tooltip")
 
             exec( "def disable" + v +
                 "Tooltip(self, name): self.configureWidget(" +
-                str(k) + ", name, 'disableTooltip', None)")
-            exec("gui.disable" + v + "Tooltip=disable" + v + "Tooltip")
+                str(k) + ", name, 'disableTooltip', None)" + "\n" + "gui.disable" + v + "Tooltip=disable" + v + "Tooltip")
 
             exec( "def enable" + v +
                 "Tooltip(self, name): self.configureWidget(" +
-                str(k) + ", name, 'enableTooltip', None)")
-            exec("gui.enable" + v + "Tooltip=enable" + v + "Tooltip")
+                str(k) + ", name, 'enableTooltip', None)" + "\n" + "gui.enable" + v + "Tooltip=enable" + v + "Tooltip")
 
             # function setters
             exec( "def set" + v +
                 "ChangeFunction(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'change', val)")
-            exec("gui.set" + v + "ChangeFunction=set" + v + "ChangeFunction")
+                str(k) + ", name, 'change', val)" + "\n" + "gui.set" + v + "ChangeFunction=set" + v + "ChangeFunction")
             exec( "def set" + v +
                 "SubmitFunction(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'submit', val)")
-            exec("gui.set" + v + "SubmitFunction=set" + v + "SubmitFunction")
+                str(k) + ", name, 'submit', val)" + "\n" + "gui.set" + v + "SubmitFunction=set" + v + "SubmitFunction")
             exec( "def set" + v +
                 "DragFunction(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'drag', val)")
-            exec("gui.set" + v + "DragFunction=set" + v + "DragFunction")
+                str(k) + ", name, 'drag', val)" + "\n" + "gui.set" + v + "DragFunction=set" + v + "DragFunction")
             exec( "def set" + v +
                 "OverFunction(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'over', val)")
-            exec("gui.set" + v + "OverFunction=set" + v + "OverFunction")
+                str(k) + ", name, 'over', val)" + "\n" + "gui.set" + v + "OverFunction=set" + v + "OverFunction")
 
             # http://infohost.nmt.edu/tcc/help/pubs/tkinter/web/cursors.html
             exec( "def set" + v +
                 "Cursor(self, name, val): self.configureWidget(" +
-                str(k) + ", name, 'cursor', val)")
-            exec("gui.set" + v + "Cursor=set" + v + "Cursor")
+                str(k) + ", name, 'cursor', val)" + "\n" + "gui.set" + v + "Cursor=set" + v + "Cursor")
             exec( "def set" + v +
                 "Focus(self, name): self.configureWidget(" +
-                str(k) + ", name, 'focus', None)")
-            exec("gui.set" + v + "Focus=set" + v + "Focus")
+                str(k) + ", name, 'focus', None)" + "\n" + "gui.set" + v + "Focus=set" + v + "Focus")
 
             # change the stickyness
             exec( "def set" + v +
                 "Sticky(self, name, pos): self.configureWidget(" +
-                str(k) + ", name, 'sticky', pos)")
-            exec("gui.set" + v + "Sticky=set" + v + "Sticky")
+                str(k) + ", name, 'sticky', pos)" + "\n" + "gui.set" + v + "Sticky=set" + v + "Sticky")
 
             # add right click
             exec( "def set" + v +
                 "RightClick(self, name, menu): self.configureWidget(" +
-                str(k) + ", name, 'rightClick', menu)")
-            exec("gui.set" + v + "RightClick=set" + v + "RightClick")
+                str(k) + ", name, 'rightClick', menu)" + "\n" + "gui.set" + v + "RightClick=set" + v + "RightClick")
 
             # functions to manage widgets
             exec( "def show" + v +
                 "(self, name): self.showWidgetType(" +
-                str(k) + ", name)")
-            exec("gui.show" + v + "=show" + v)
+                str(k) + ", name)" + "\n" + "gui.show" + v + "=show" + v)
             exec( "def hide" + v +
                 "(self, name, collapse=False): self.hideWidgetType(" +
-                str(k) + ", name, collapse)")
-            exec("gui.hide" + v + "=hide" + v)
+                str(k) + ", name, collapse)" + "\n" + "gui.hide" + v + "=hide" + v)
             exec( "def remove" + v +
                 "(self, name, collapse=False): self.removeWidgetType(" +
-                str(k) + ", name, collapse)")
-            exec("gui.remove" + v + "=remove" + v)
+                str(k) + ", name, collapse)" + "\n" + "gui.remove" + v + "=remove" + v)
             exec( "def move" + v +
                 "(self, name, row=None, column=0, colspan=0, rowspan=0, sticky=W+E): self.moveWidgetType(" +
-                str(k) + ", name, row, column, colspan, rowspan, sticky)")
-            exec("gui.move" + v + "=move" + v)
+                str(k) + ", name, row, column, colspan, rowspan, sticky)" + "\n" + "gui.move" + v + "=move" + v)
 
             exec( "def empty" + v +
                 "(self, name): self._emptyContainerType(" +
-                str(k) + ", name)")
-            exec("gui.empty" + v + "=empty" + v)
+                str(k) + ", name)" + "\n" + "gui.empty" + v + "=empty" + v)
 
             # convenience functions for enable/disable
             # might not all be necessary, could make exclusion list
             exec( "def enable" + v +
                 "(self, name): self.configureWidget(" +
-                str(k) + ", name, 'state', 'normal')")
-            exec("gui.enable" + v + "=enable" + v)
+                str(k) + ", name, 'state', 'normal')" + "\n" + "gui.enable" + v + "=enable" + v)
             exec( "def disable" + v +
                 "(self, name): self.configureWidget(" +
-                str(k) + ", name, 'state', 'disabled')")
-            exec("gui.disable" + v + "=disable" + v)
+                str(k) + ", name, 'state', 'disabled')" + "\n" + "gui.disable" + v + "=disable" + v)
 
             # group functions
             exec( "def set" + v +
                 "Widths(self, names, val): self.configureWidgets(" +
-                str(k) + ", names, 'width', val)")
-            exec("gui.set" + v + "Widths=set" + v + "Widths")
+                str(k) + ", names, 'width', val)" + "\n" + "gui.set" + v + "Widths=set" + v + "Widths")
             exec( "def setAll" + v +
                 "Widths(self, val): self.configureAllWidgets(" +
-                str(k) + ", 'width', val)")
-            exec("gui.setAll" + v + "Widths=setAll" + v + "Widths")
+                str(k) + ", 'width', val)" + "\n" + "gui.setAll" + v + "Widths=setAll" + v + "Widths")
 
             exec( "def set" + v +
                 "Heights(self, names, val): self.configureWidgets(" +
-                str(k) + ", names, 'height', val)")
-            exec("gui.set" + v + "Heights=set" + v + "Heights")
+                str(k) + ", names, 'height', val)" + "\n" + "gui.set" + v + "Heights=set" + v + "Heights")
             exec( "def setAll" + v +
                 "Heights(self, val): self.configureAllWidgets(" +
-                str(k) + ", 'height', val)")
-            exec("gui.setAll" + v + "Heights=setAll" + v + "Heights")
+                str(k) + ", 'height', val)" + "\n" + "gui.setAll" + v + "Heights=setAll" + v + "Heights")
 
             exec( "def get" + v +
                 "Widget(self, name, val=None): return self.getWidget(" +
-                str(k) + ", name, val)")
-            exec("gui.get" + v + "Widget=get" + v + "Widget")
+                str(k) + ", name, val)" + "\n" + "gui.get" + v + "Widget=get" + v + "Widget")
 
             exec( "def get" + v +
                 "Bg(self, name, val=None): return self.getWidgetProperty(" +
-                str(k) + ", name, val, 'bg')")
-            exec("gui.get" + v + "Bg=get" + v + "Bg")
+                str(k) + ", name, val, 'bg')" + "\n" + "gui.get" + v + "Bg=get" + v + "Bg")
 
 #####################################
 #  FUNCTION to hide/show/remove widgets
@@ -3719,7 +3674,7 @@ class gui(object):
         if kind == WIDGET_NAMES.RadioButton:
             gui.error("Can't remove widget %s - %s", kind, name)
             return
-            
+
         item = self.widgetManager.get(kind, name)
 
         # if it's a flasher, remove it
@@ -7148,6 +7103,11 @@ class gui(object):
 
     # is it going to be a hash or list??
     def _getSpinBoxValsAsList(self, vals):
+        if isinstance(vals, list):
+            return vals
+        elif isinstance(vals, tuple):
+            return list(vals)
+
         vals.replace("{", "")
         vals.replace("}", "")
 #        if "{" in vals:
@@ -9527,7 +9487,7 @@ class gui(object):
             data = parseString(data)
         else:
             pass # assume xml object
-            
+
         return self._buildTree(title, data, row, column, colspan, rowspan)
 
     def _buildTree(self, title, xmlDoc, row=None, column=0, colspan=0, rowspan=0):
@@ -9769,8 +9729,8 @@ class gui(object):
 
     def _entryMaker(self, title, row=None, column=0, colspan=0, rowspan=0, secret=False, label=False, kind="standard", words=None, **kwargs):
         # used by file entries
-        text = kwargs.pop("text", None) 
-        default = kwargs.pop("default", None) 
+        text = kwargs.pop("text", None)
+        default = kwargs.pop("default", None)
 
         if not label:
             frame = self.getContainer()
@@ -10183,11 +10143,12 @@ class gui(object):
                 var.set(text)
 
     def setEntryMaxLength(self, name, length):
-        var = self.widgetManager.get(WIDGET_NAMES.Entry, name, group=WidgetManager.VARS)
-        var.maxLength = length
-        if var.ml_id is not None:
-            var.trace_vdelete('w', var.ml_id)
-        var.ml_id = var.trace('w', self.MAKE_FUNC(self._limitEntry, name))
+        #var = self.widgetManager.get(WIDGET_NAMES.Entry, name, group=WidgetManager.VARS)
+        #var.maxLength = length
+        #if var.ml_id is not None:
+        #    var.trace_vdelete('w', var.ml_id)
+        #var.ml_id = var.trace('w', self.MAKE_FUNC(self._limitEntry, name))
+        pass
 
     def setEntryUpperCase(self, name):
         var = self.widgetManager.get(WIDGET_NAMES.Entry, name, group=WidgetManager.VARS)
@@ -11098,7 +11059,7 @@ class gui(object):
         theMenu = self.widgetManager.get(WIDGET_NAMES.Menu, title)
         try:
             gui.trace("Disabling menu item: %s, in menu: %s", item, title)
-            self._changeMenuItemState(theMenu, item, DISABLED) 
+            self._changeMenuItemState(theMenu, item, DISABLED)
         except TclError:
             gui.error("Unable to disable menu item: %s, in menu: %s - item not found", item, title)
 
@@ -11106,7 +11067,7 @@ class gui(object):
         theMenu = self.widgetManager.get(WIDGET_NAMES.Menu, title)
         try:
             gui.trace("Enabling menu item: %s, in menu: %s", item, title)
-            self._changeMenuItemState(theMenu, item, NORMAL) 
+            self._changeMenuItemState(theMenu, item, NORMAL)
         except TclError:
             gui.error("Unable to enable menu item: %s, in menu: %s - item not found", item, title)
 
